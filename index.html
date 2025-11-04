@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 Questões de Conversão de Medidas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2575fc;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #6a11cb;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .instructions {
+            background: #f1f8ff;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .instructions h2 {
+            color: #2575fc;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .questions-container {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 20px;
+        }
+        
+        .questions {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .question {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #2575fc;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .question:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2575fc;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .check-btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .check-btn:hover {
+            background: #1a68e0;
+        }
+        
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .incorrect {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        
+        .sidebar {
+            flex: 0 0 300px;
+            background: #f1f8ff;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .sidebar h2 {
+            color: #2575fc;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .conversion-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .conversion-table th, .conversion-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .conversion-table th {
+            background: #2575fc;
+            color: white;
+        }
+        
+        .conversion-table tr:nth-child(even) {
+            background: #e3f2fd;
+        }
+        
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .check-all {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .check-all:hover {
+            background: #45a049;
+        }
+        
+        .show-answers {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .show-answers:hover {
+            background: #e68900;
+        }
+        
+        .reset {
+            background: #f44336;
+            color: white;
+        }
+        
+        .reset:hover {
+            background: #d32f2f;
+        }
+        
+        .results {
+            margin-top: 20px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            background: #e3f2fd;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2575fc;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .questions-container {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>40 Questões de Conversão de Medidas</h1>
+            <p class="subtitle">Pratique conversões entre diferentes unidades de medida</p>
+        </header>
+        
+        <div class="instructions">
+            <h2>Como usar esta página:</h2>
+            <ul>
+                <li>Resolva cada questão inserindo sua resposta no campo correspondente</li>
+                <li>Clique em "Verificar" para ver se sua resposta está correta e obter uma explicação</li>
+                <li>Use a tabela de conversão como referência</li>
+                <li>No final, clique em "Mostrar Gabarito" para ver todas as respostas</li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <div class="questions-container">
+                <div class="questions" id="questionsList">
+                    <!-- As questões serão inseridas aqui via JavaScript -->
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h2>Tabela de Conversão</h2>
+                <table class="conversion-table">
+                    <tr>
+                        <th>Unidade</th>
+                        <th>Equivale a</th>
+                    </tr>
+                    <tr>
+                        <td>1 km</td>
+                        <td>1000 m</td>
+                    </tr>
+                    <tr>
+                        <td>1 m</td>
+                        <td>100 cm</td>
+                    </tr>
+                    <tr>
+                        <td>1 cm</td>
+                        <td>10 mm</td>
+                    </tr>
+                    <tr>
+                        <td>1 m</td>
+                        <td>1000 mm</td>
+                    </tr>
+                    <tr>
+                        <td>1 km</td>
+                        <td>100000 cm</td>
+                    </tr>
+                </table>
+                
+                <div class="actions">
+                    <button class="action-btn check-all" id="checkAll">Verificar Todas</button>
+                    <button class="action-btn show-answers" id="showAnswers">Mostrar Gabarito</button>
+                    <button class="action-btn reset" id="resetBtn">Reiniciar</button>
+                </div>
+                
+                <div class="results" id="results">
+                    <!-- Resultados serão mostrados aqui -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Exercícios de Conversão de Medidas - Desenvolvido para Prática Educacional</p>
+        </footer>
+    </div>
+
+    <script>
+        // Questões de conversão de medidas
+        const questions = [
+            {
+                number: 1,
+                text: "Converta 20 cm para mm:",
+                answer: "200",
+                explanation: "1 cm = 10 mm, então 20 cm = 20 × 10 = 200 mm"
+            },
+            {
+                number: 2,
+                text: "Converta 10 cm para km:",
+                answer: "0.0001",
+                explanation: "1 km = 100.000 cm, então 10 cm = 10 ÷ 100.000 = 0,0001 km"
+            },
+            {
+                number: 3,
+                text: "Converta 5 m para cm:",
+                answer: "500",
+                explanation: "1 m = 100 cm, então 5 m = 5 × 100 = 500 cm"
+            },
+            {
+                number: 4,
+                text: "Converta 2500 m para km:",
+                answer: "2.5",
+                explanation: "1 km = 1000 m, então 2500 m = 2500 ÷ 1000 = 2,5 km"
+            },
+            {
+                number: 5,
+                text: "Converta 3,5 km para m:",
+                answer: "3500",
+                explanation: "1 km = 1000 m, então 3,5 km = 3,5 × 1000 = 3500 m"
+            },
+            {
+                number: 6,
+                text: "Converta 75 mm para cm:",
+                answer: "7.5",
+                explanation: "1 cm = 10 mm, então 75 mm = 75 ÷ 10 = 7,5 cm"
+            },
+            {
+                number: 7,
+                text: "Converta 0,8 m para mm:",
+                answer: "800",
+                explanation: "1 m = 1000 mm, então 0,8 m = 0,8 × 1000 = 800 mm"
+            },
+            {
+                number: 8,
+                text: "Converta 150 cm para m:",
+                answer: "1.5",
+                explanation: "1 m = 100 cm, então 150 cm = 150 ÷ 100 = 1,5 m"
+            },
+            {
+                number: 9,
+                text: "Converta 4,2 km para cm:",
+                answer: "420000",
+                explanation: "1 km = 100.000 cm, então 4,2 km = 4,2 × 100.000 = 420.000 cm"
+            },
+            {
+                number: 10,
+                text: "Converta 500 mm para m:",
+                answer: "0.5",
+                explanation: "1 m = 1000 mm, então 500 mm = 500 ÷ 1000 = 0,5 m"
+            },
+            {
+                number: 11,
+                text: "Converta 2,75 m para cm:",
+                answer: "275",
+                explanation: "1 m = 100 cm, então 2,75 m = 2,75 × 100 = 275 cm"
+            },
+            {
+                number: 12,
+                text: "Converta 0,05 km para m:",
+                answer: "50",
+                explanation: "1 km = 1000 m, então 0,05 km = 0,05 × 1000 = 50 m"
+            },
+            {
+                number: 13,
+                text: "Converta 1250 cm para km:",
+                answer: "0.0125",
+                explanation: "1 km = 100.000 cm, então 1250 cm = 1250 ÷ 100.000 = 0,0125 km"
+            },
+            {
+                number: 14,
+                text: "Converta 8 mm para cm:",
+                answer: "0.8",
+                explanation: "1 cm = 10 mm, então 8 mm = 8 ÷ 10 = 0,8 cm"
+            },
+            {
+                number: 15,
+                text: "Converta 0,3 m para mm:",
+                answer: "300",
+                explanation: "1 m = 1000 mm, então 0,3 m = 0,3 × 1000 = 300 mm"
+            },
+            {
+                number: 16,
+                text: "Converta 6 km para mm:",
+                answer: "6000000",
+                explanation: "1 km = 1.000.000 mm, então 6 km = 6 × 1.000.000 = 6.000.000 mm"
+            },
+            {
+                number: 17,
+                text: "Converta 450 mm para cm:",
+                answer: "45",
+                explanation: "1 cm = 10 mm, então 450 mm = 450 ÷ 10 = 45 cm"
+            },
+            {
+                number: 18,
+                text: "Converta 1,2 m para km:",
+                answer: "0.0012",
+                explanation: "1 km = 1000 m, então 1,2 m = 1,2 ÷ 1000 = 0,0012 km"
+            },
+            {
+                number: 19,
+                text: "Converta 0,07 km para cm:",
+                answer: "7000",
+                explanation: "1 km = 100.000 cm, então 0,07 km = 0,07 × 100.000 = 7.000 cm"
+            },
+            {
+                number: 20,
+                text: "Converta 8500 cm para km:",
+                answer: "0.085",
+                explanation: "1 km = 100.000 cm, então 8500 cm = 8500 ÷ 100.000 = 0,085 km"
+            },
+            {
+                number: 21,
+                text: "Converta 15 m para mm:",
+                answer: "15000",
+                explanation: "1 m = 1000 mm, então 15 m = 15 × 1000 = 15.000 mm"
+            },
+            {
+                number: 22,
+                text: "Converta 320 cm para m:",
+                answer: "3.2",
+                explanation: "1 m = 100 cm, então 320 cm = 320 ÷ 100 = 3,2 m"
+            },
+            {
+                number: 23,
+                text: "Converta 0,25 km para cm:",
+                answer: "25000",
+                explanation: "1 km = 100.000 cm, então 0,25 km = 0,25 × 100.000 = 25.000 cm"
+            },
+            {
+                number: 24,
+                text: "Converta 1800 mm para m:",
+                answer: "1.8",
+                explanation: "1 m = 1000 mm, então 1800 mm = 1800 ÷ 1000 = 1,8 m"
+            },
+            {
+                number: 25,
+                text: "Converta 2,3 km para m:",
+                answer: "2300",
+                explanation: "1 km = 1000 m, então 2,3 km = 2,3 × 1000 = 2.300 m"
+            },
+            {
+                number: 26,
+                text: "Converta 65 cm para mm:",
+                answer: "650",
+                explanation: "1 cm = 10 mm, então 65 cm = 65 × 10 = 650 mm"
+            },
+            {
+                number: 27,
+                text: "Converta 4200 m para km:",
+                answer: "4.2",
+                explanation: "1 km = 1000 m, então 4200 m = 4200 ÷ 1000 = 4,2 km"
+            },
+            {
+                number: 28,
+                text: "Converta 0,9 cm para mm:",
+                answer: "9",
+                explanation: "1 cm = 10 mm, então 0,9 cm = 0,9 × 10 = 9 mm"
+            },
+            {
+                number: 29,
+                text: "Converta 125 mm para cm:",
+                answer: "12.5",
+                explanation: "1 cm = 10 mm, então 125 mm = 125 ÷ 10 = 12,5 cm"
+            },
+            {
+                number: 30,
+                text: "Converta 3,8 m para cm:",
+                answer: "380",
+                explanation: "1 m = 100 cm, então 3,8 m = 3,8 × 100 = 380 cm"
+            },
+            {
+                number: 31,
+                text: "Converta 0,004 km para m:",
+                answer: "4",
+                explanation: "1 km = 1000 m, então 0,004 km = 0,004 × 1000 = 4 m"
+            },
+            {
+                number: 32,
+                text: "Converta 550 cm para km:",
+                answer: "0.0055",
+                explanation: "1 km = 100.000 cm, então 550 cm = 550 ÷ 100.000 = 0,0055 km"
+            },
+            {
+                number: 33,
+                text: "Converta 7200 mm para m:",
+                answer: "7.2",
+                explanation: "1 m = 1000 mm, então 7200 mm = 7200 ÷ 1000 = 7,2 m"
+            },
+            {
+                number: 34,
+                text: "Converta 1,5 km para cm:",
+                answer: "150000",
+                explanation: "1 km = 100.000 cm, então 1,5 km = 1,5 × 100.000 = 150.000 cm"
+            },
+            {
+                number: 35,
+                text: "Converta 0,06 m para mm:",
+                answer: "60",
+                explanation: "1 m = 1000 mm, então 0,06 m = 0,06 × 1000 = 60 mm"
+            },
+            {
+                number: 36,
+                text: "Converta 240 cm para mm:",
+                answer: "2400",
+                explanation: "1 cm = 10 mm, então 240 cm = 240 × 10 = 2.400 mm"
+            },
+            {
+                number: 37,
+                text: "Converta 8,5 m para km:",
+                answer: "0.0085",
+                explanation: "1 km = 1000 m, então 8,5 m = 8,5 ÷ 1000 = 0,0085 km"
+            },
+            {
+                number: 38,
+                text: "Converta 0,12 km para mm:",
+                answer: "120000",
+                explanation: "1 km = 1.000.000 mm, então 0,12 km = 0,12 × 1.000.000 = 120.000 mm"
+            },
+            {
+                number: 39,
+                text: "Converta 950 mm para cm:",
+                answer: "95",
+                explanation: "1 cm = 10 mm, então 950 mm = 950 ÷ 10 = 95 cm"
+            },
+            {
+                number: 40,
+                text: "Converta 0,75 m para cm:",
+                answer: "75",
+                explanation: "1 m = 100 cm, então 0,75 m = 0,75 × 100 = 75 cm"
+            }
+        ];
+
+        // Função para renderizar as questões
+        function renderQuestions() {
+            const questionsList = document.getElementById('questionsList');
+            questionsList.innerHTML = '';
+            
+            questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `question-${q.number}`;
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">Questão ${q.number}</div>
+                    <div class="question-text">${q.text}</div>
+                    <input type="text" class="answer-input" id="answer-${q.number}" placeholder="Digite sua resposta">
+                    <button class="check-btn" onclick="checkAnswer(${q.number})">Verificar</button>
+                    <div class="explanation" id="explanation-${q.number}"></div>
+                `;
+                
+                questionsList.appendChild(questionDiv);
+            });
+        }
+
+        // Função para verificar uma resposta
+        function checkAnswer(questionNumber) {
+            const userAnswer = document.getElementById(`answer-${questionNumber}`).value.trim();
+            const question = questions.find(q => q.number === questionNumber);
+            const explanationDiv = document.getElementById(`explanation-${questionNumber}`);
+            
+            // Normalizar respostas para comparar (substituir vírgula por ponto)
+            const normalizedUserAnswer = userAnswer.replace(',', '.');
+            const normalizedCorrectAnswer = question.answer.replace(',', '.');
+            
+            if (normalizedUserAnswer === normalizedCorrectAnswer) {
+                explanationDiv.className = 'explanation correct';
+                explanationDiv.innerHTML = `<strong>Correto!</strong> ${question.explanation}`;
+            } else {
+                explanationDiv.className = 'explanation incorrect';
+                explanationDiv.innerHTML = `<strong>Incorreto.</strong> A resposta correta é ${question.answer}. ${question.explanation}`;
+            }
+            
+            explanationDiv.style.display = 'block';
+            updateResults();
+        }
+
+        // Função para verificar todas as respostas
+        function checkAllAnswers() {
+            questions.forEach(q => {
+                checkAnswer(q.number);
+            });
+        }
+
+        // Função para mostrar o gabarito
+        function showAnswers() {
+            const resultsDiv = document.getElementById('results');
+            let resultsHTML = '<h3>Gabarito - Respostas Corretas</h3><ol>';
+            
+            questions.forEach(q => {
+                resultsHTML += `<li><strong>${q.text}</strong> Resposta: ${q.answer}</li>`;
+            });
+            
+            resultsHTML += '</ol>';
+            resultsDiv.innerHTML = resultsHTML;
+            resultsDiv.style.display = 'block';
+        }
+
+        // Função para atualizar os resultados
+        function updateResults() {
+            let correctCount = 0;
+            
+            questions.forEach(q => {
+                const userAnswer = document.getElementById(`answer-${q.number}`).value.trim();
+                const normalizedUserAnswer = userAnswer.replace(',', '.');
+                const normalizedCorrectAnswer = q.answer.replace(',', '.');
+                
+                if (normalizedUserAnswer === normalizedCorrectAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `<h3>Seu Progresso</h3><p>Você acertou ${correctCount} de ${questions.length} questões.</p>`;
+            resultsDiv.style.display = 'block';
+        }
+
+        // Função para reiniciar
+        function resetAll() {
+            questions.forEach(q => {
+                document.getElementById(`answer-${q.number}`).value = '';
+                document.getElementById(`explanation-${q.number}`).style.display = 'none';
+            });
+            
+            document.getElementById('results').style.display = 'none';
+        }
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            
+            document.getElementById('checkAll').addEventListener('click', checkAllAnswers);
+            document.getElementById('showAnswers').addEventListener('click', showAnswers);
+            document.getElementById('resetBtn').addEventListener('click', resetAll);
+        });
+    </script>
+</body>
+</html>
